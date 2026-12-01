@@ -1,0 +1,683 @@
+
+:root {
+    --cream: #F6F1E9;
+    --paper: #FFFCF7;
+    --brown: #49352B;
+    --soft-brown: #8A7160;
+    --sage: #89917D;
+    --terracotta: #B77D68;
+    --line: #E5DACE;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 78px;
+    padding: 15px 8%;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.logo span {
+    color: var(--terracotta);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a,
+.back-link {
+    font-size: 12px;
+    color: var(--soft-brown);
+}
+
+.navbar nav a.active {
+    color: var(--brown);
+    border-bottom: 1px solid var(--terracotta);
+}
+
+
+/* MAIN LAYOUT */
+
+.journal-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 65px 25px 80px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--sage);
+    margin-bottom: 16px;
+}
+
+
+/* HEADING */
+
+.journal-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.journal-heading h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(48px, 7vw, 70px);
+    font-weight: 400;
+}
+
+.journal-heading h1 em,
+.entries-heading h2 em {
+    color: var(--terracotta);
+}
+
+.journal-heading > p:last-child {
+    margin-top: 15px;
+    color: var(--soft-brown);
+    font-size: 14px;
+}
+
+
+/* WRITING AREA */
+
+.writing-area {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 38px;
+    box-shadow: 0 10px 30px rgba(73, 53, 43, 0.035);
+}
+
+.section-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--sage);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+#journalForm > label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#entryTitle,
+#entryContent {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--brown);
+    padding: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 28px;
+}
+
+#entryTitle:focus,
+#entryContent:focus {
+    border-color: var(--sage);
+}
+
+#entryContent {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+#entryTitle::placeholder,
+#entryContent::placeholder {
+    color: #AE9E90;
+}
+
+
+/* MOODS */
+
+.mood-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.mood-option {
+    cursor: pointer;
+}
+
+.mood-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mood-option span {
+    display: inline-block;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    color: var(--soft-brown);
+    transition: 0.2s;
+}
+
+.mood-option input:checked + span {
+    background: #E8E6DA;
+    border-color: var(--sage);
+    color: var(--brown);
+}
+
+.mood-option input:focus-visible + span {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+
+/* SAVE BUTTON */
+
+.form-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+#characterCount {
+    color: var(--soft-brown);
+    font-size: 10px;
+}
+
+.save-button {
+    background: var(--brown);
+    color: var(--paper);
+    border: none;
+    border-radius: 3px;
+    padding: 14px 22px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-button:hover {
+    background: var(--sage);
+}
+
+#saveMessage {
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--sage);
+}
+
+
+/* SAVED ENTRIES */
+
+.entries-section {
+    margin-top: 85px;
+}
+
+.entries-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.entries-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 34px;
+}
+
+#entryCount {
+    color: var(--soft-brown);
+    font-size: 11px;
+}
+
+.entries-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    background: #EAE6DB;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.empty-state > span {
+    color: var(--terracotta);
+    font-size: 27px;
+}
+
+.empty-state h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.empty-state p {
+    font-size: 12px;
+    color: var(--soft-brown);
+}
+
+
+/* ENTRY CARDS */
+
+.entry-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 25px;
+    min-width: 0;
+}
+
+.entry-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--sage);
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.entry-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.entry-mood {
+    display: inline-block;
+    background: #EAE6DB;
+    color: var(--soft-brown);
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-top: 12px;
+}
+
+.entry-content {
+    color: var(--soft-brown);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 17px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.delete-button {
+    background: transparent;
+    color: var(--terracotta);
+    border: none;
+    border-top: 1px solid var(--line);
+    padding-top: 13px;
+    margin-top: 20px;
+    width: 100%;
+    text-align: left;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    color: var(--brown);
+}
+
+
+/* PRIVACY AND FOOTER */
+
+.privacy-note {
+    background: #EAE6DB;
+    margin-top: 55px;
+    padding: 25px;
+}
+
+.privacy-note span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--sage);
+}
+
+.privacy-note p {
+    color: var(--soft-brown);
+    font-size: 11px;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    font-size: 11px;
+    color: var(--soft-brown);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 16px 6%;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .back-link {
+        font-size: 10px;
+    }
+
+    .journal-container {
+        padding: 50px 17px;
+    }
+
+    .writing-area {
+        padding: 22px 17px;
+    }
+
+    .entries-list {
+        grid-template-columns: 1fr;
+    }
+
+    .entries-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .save-button {
+        width: 100%;
+    }
+
+    .section-label {
+        font-size: 8px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ==================================
+   DAY 4 — JOURNAL UPGRADES
+================================== */
+
+
+/* SEARCH AND FILTER */
+
+.journal-tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.journal-tools input,
+.journal-tools select {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--brown);
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    border-radius: 3px;
+    outline: none;
+}
+
+.journal-tools input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.journal-tools input:focus,
+.journal-tools select:focus {
+    border-color: var(--sage);
+}
+
+#clearFilters {
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    color: var(--soft-brown);
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+#clearFilters:hover {
+    background: #EAE6DB;
+}
+
+
+/* ENTRY ACTIONS */
+
+.entry-actions {
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding-top: 13px;
+}
+
+.entry-actions button {
+    background: transparent;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.edit-button {
+    color: var(--sage);
+}
+
+.delete-button {
+    color: var(--terracotta);
+    border: none;
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+    width: auto;
+}
+
+.entry-actions button:hover {
+    color: var(--brown);
+}
+
+
+/* EDIT DIALOG */
+
+.edit-dialog {
+    width: min(90%, 550px);
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--brown);
+    padding: 35px;
+    border-radius: 3px;
+}
+
+.edit-dialog::backdrop {
+    background: rgba(49, 36, 29, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.edit-header {
+    margin-bottom: 25px;
+}
+
+.edit-header h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.edit-header h2 em {
+    color: var(--terracotta);
+}
+
+.edit-dialog label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+}
+
+.edit-dialog input,
+.edit-dialog textarea,
+.edit-dialog select {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    border-radius: 3px;
+}
+
+.edit-dialog textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.edit-dialog input:focus,
+.edit-dialog textarea:focus,
+.edit-dialog select:focus {
+    border-color: var(--sage);
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-actions button {
+    padding: 12px 18px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+#cancelEdit {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--soft-brown);
+}
+
+.edit-actions .save-button {
+    border: none;
+}
+
+
+/* EMPTY SEARCH RESULTS */
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: #EAE6DB;
+    color: var(--soft-brown);
+}
+
+.no-results h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--brown);
+    margin-bottom: 8px;
+}
+
+.no-results p {
+    font-size: 12px;
+}
+
+
+@media (max-width: 650px) {
+
+    .journal-tools {
+        flex-direction: column;
+    }
+
+    .journal-tools input,
+    .journal-tools select,
+    #clearFilters {
+        width: 100%;
+    }
+
+    .edit-dialog {
+        padding: 22px;
+    }
+
+    .edit-actions {
+        flex-direction: column;
+    }
+
+    .edit-actions button {
+        width: 100%;
+    }
+}

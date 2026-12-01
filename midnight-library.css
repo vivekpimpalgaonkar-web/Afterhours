@@ -1,0 +1,342 @@
+
+/* AFTERHOURS — MIDNIGHT LIBRARY */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f7f3ed;
+    color: #49372f;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    border-bottom: 1px solid #e8ded3;
+}
+
+.logo {
+    color: #49372f;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #bd8068;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: #78665c;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #b77760;
+}
+
+/* HERO */
+
+.library-hero {
+    text-align: center;
+    padding: 95px 20px 80px;
+    background: #eee7dc;
+}
+
+.eyebrow {
+    color: #b77760;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.library-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.library-hero h1 em {
+    color: #b77760;
+}
+
+.library-hero > p:last-child {
+    max-width: 480px;
+    margin: 0 auto;
+    color: #89796f;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* CATEGORY CONTROLS */
+
+.library-controls {
+    max-width: 1050px;
+    margin: 65px auto 35px;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.library-controls h2,
+.discovery-section h2,
+.favourites-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 27px;
+}
+
+.category-btn {
+    background: transparent;
+    border: 1px solid #d9cbbd;
+    border-radius: 30px;
+    padding: 9px 19px;
+    color: #78665c;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #49372f;
+    border-color: #49372f;
+    color: #fffaf3;
+}
+
+/* QUOTE GRID */
+
+.quote-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 25px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.quote-card {
+    background: #fffdf9;
+    border: 1px solid #e9dfd4;
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.quote-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(73, 55, 47, 0.07);
+}
+
+.quote-category {
+    color: #b77760;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 17px;
+}
+
+.quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.55;
+    margin-bottom: 25px;
+}
+
+.quote-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee7dc;
+    padding-top: 16px;
+}
+
+.quote-author {
+    color: #98877c;
+    font-size: 11px;
+}
+
+.save-quote {
+    background: transparent;
+    border: none;
+    color: #b77760;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.save-quote:hover {
+    color: #49372f;
+}
+
+/* DISCOVERY SECTION */
+
+.discovery-section {
+    background: #eee7dc;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.discovery-section > p:not(.eyebrow) {
+    color: #89796f;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+#randomQuoteButton {
+    margin-top: 25px;
+    background: #49372f;
+    border: 1px solid #49372f;
+    border-radius: 30px;
+    padding: 13px 25px;
+    color: #fffaf3;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#randomQuoteButton:hover {
+    background: #b77760;
+    border-color: #b77760;
+}
+
+.random-quote-result {
+    max-width: 550px;
+    margin: 30px auto 0;
+    padding: 30px;
+    background: #fffdf9;
+    border-radius: 8px;
+}
+
+.random-quote-result[hidden] {
+    display: none;
+}
+
+#randomQuoteText {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+#randomQuoteCategory {
+    display: block;
+    color: #b77760;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+/* FAVOURITES */
+
+.favourites-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 75px 25px;
+}
+
+.favourites-heading {
+    text-align: center;
+}
+
+.favourites-section h2 span {
+    color: #b77760;
+}
+
+.favourites-description {
+    text-align: center;
+    color: #94847a;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+#favouritesGrid {
+    padding: 10px 0 20px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #94847a;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    padding: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #e8ded3;
+    color: #94847a;
+    font-size: 11px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 750px) {
+    .site-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px 17px;
+    }
+
+    .quote-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .library-hero {
+        padding: 65px 20px;
+    }
+
+    .quote-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-controls h2,
+    .discovery-section h2,
+    .favourites-section h2 {
+        font-size: 25px;
+    }
+}

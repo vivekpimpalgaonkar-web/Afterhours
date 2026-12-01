@@ -1,0 +1,278 @@
+
+/* AFTERHOURS — MOOD CORNER */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f7f3ed;
+    color: #49372f;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    border-bottom: 1px solid #e8ded3;
+}
+
+.logo {
+    color: #49372f;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #bd8068;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #78665c;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #b77760;
+}
+
+/* HERO */
+
+.mood-hero {
+    text-align: center;
+    padding: 95px 20px 65px;
+}
+
+.eyebrow {
+    color: #b77760;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.mood-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.mood-hero h1 em {
+    color: #b77760;
+}
+
+.mood-hero > p:last-child {
+    color: #89796f;
+    font-size: 14px;
+}
+
+/* MOOD CHOICES */
+
+.mood-section {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 25px 25px 75px;
+    text-align: center;
+}
+
+.mood-section h2,
+.reflection-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.section-description {
+    color: #94847a;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.mood-card {
+    background: #fffdf9;
+    border: 1px solid #e9dfd4;
+    border-radius: 8px;
+    padding: 24px 12px;
+    color: #49372f;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: inherit;
+}
+
+.mood-card span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.mood-card strong {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mood-card:hover {
+    border-color: #bd8068;
+    background: #f1e7dd;
+    transform: translateY(-3px);
+}
+
+.mood-card.selected {
+    border: 2px solid #bd8068;
+    background: #f1e7dd;
+}
+
+/* REFLECTION */
+
+.reflection-section {
+    max-width: 680px;
+    margin: 0 auto 85px;
+    padding: 45px 25px;
+    text-align: center;
+    background: #eee7dc;
+    border-radius: 10px;
+}
+
+.reflection-section[hidden] {
+    display: none;
+}
+
+.reflection-section h2 {
+    margin-bottom: 28px;
+}
+
+.quote-card,
+.prompt-card {
+    background: #fffdf9;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.quote-label {
+    color: #b77760;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 17px;
+}
+
+.quote-card blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    line-height: 1.5;
+    color: #49372f;
+    margin-bottom: 15px;
+}
+
+#moodMessage {
+    color: #89796f;
+    font-size: 13px;
+}
+
+.prompt-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.journal-link {
+    color: #b77760;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.journal-link:hover {
+    text-decoration: underline;
+}
+
+.change-mood-button {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid #bd8068;
+    border-radius: 30px;
+    padding: 11px 22px;
+    color: #895c49;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.change-mood-button:hover {
+    background: #bd8068;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #e8ded3;
+    color: #94847a;
+    font-size: 11px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+    .site-header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 15px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .mood-hero {
+        padding: 65px 18px 45px;
+    }
+
+    .mood-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reflection-section {
+        margin-left: 15px;
+        margin-right: 15px;
+        padding: 30px 18px;
+    }
+
+    .quote-card,
+    .prompt-card {
+        padding: 22px;
+    }
+}

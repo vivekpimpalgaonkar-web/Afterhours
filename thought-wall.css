@@ -1,0 +1,414 @@
+
+/* ==================================
+   AFTERHOURS — THE THOUGHT WALL
+================================== */
+
+:root {
+    --background: #F5F0E7;
+    --paper: #FFFCF7;
+    --brown: #493329;
+    --soft-brown: #987966;
+    --terracotta: #BF826D;
+    --sage: #84917D;
+    --line: #E5D9CB;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 70px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--soft-brown);
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: var(--brown);
+}
+
+
+/* HERO */
+
+.wall-hero {
+    text-align: center;
+    padding: 105px 20px 100px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--sage);
+    margin-bottom: 25px;
+}
+
+.wall-hero h1,
+.wall-heading h2,
+.share-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.2;
+}
+
+.wall-hero h1 em,
+.wall-heading h2 em,
+.share-section h2 em {
+    color: var(--terracotta);
+    font-weight: 400;
+}
+
+.hero-description {
+    max-width: 430px;
+    margin: 25px auto 30px;
+    color: var(--soft-brown);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.primary-button {
+    display: inline-block;
+    background: var(--brown);
+    color: white;
+    padding: 15px 25px;
+    border: 1px solid var(--brown);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.primary-button:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+}
+
+
+/* WALL */
+
+.wall-container {
+    max-width: 1150px;
+    width: 90%;
+    margin: auto;
+}
+
+.wall-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 35px;
+}
+
+.wall-heading .eyebrow {
+    margin-bottom: 15px;
+}
+
+.wall-heading h2 {
+    font-size: 43px;
+}
+
+.thought-count {
+    color: var(--soft-brown);
+    font-size: 12px;
+    padding-bottom: 8px;
+}
+
+
+/* SEARCH AND FILTER */
+
+.wall-tools {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.wall-tools input,
+.wall-tools select {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 13px 16px;
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    outline: none;
+    border-radius: 2px;
+}
+
+.wall-tools input {
+    flex: 1;
+}
+
+.wall-tools input:focus,
+.wall-tools select:focus {
+    border-color: var(--sage);
+}
+
+
+/* THOUGHT GRID */
+
+.thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 100px;
+}
+
+.thought-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 30px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.thought-card:nth-child(4n+2) {
+    background: #E9EAE0;
+}
+
+.thought-card:nth-child(4n+3) {
+    background: #F0E2DC;
+}
+
+.thought-card:nth-child(4n+4) {
+    background: #EAE5D9;
+}
+
+.thought-mood {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--soft-brown);
+    text-transform: uppercase;
+}
+
+.thought-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.6;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.thought-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(90, 70, 50, 0.15);
+    padding-top: 15px;
+}
+
+.thought-footer span {
+    color: var(--soft-brown);
+    font-size: 10px;
+}
+
+.like-button {
+    background: transparent;
+    border: none;
+    color: var(--terracotta);
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.like-button:hover {
+    color: var(--brown);
+}
+
+.no-thoughts {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--paper);
+    color: var(--soft-brown);
+    line-height: 2;
+}
+
+.no-thoughts h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--brown);
+}
+
+
+/* SHARE FORM */
+
+.share-section {
+    background: #EAE5D9;
+    padding: 70px 25px;
+    text-align: center;
+    margin-bottom: 90px;
+}
+
+.share-section h2 {
+    font-size: 43px;
+}
+
+.share-description {
+    color: var(--soft-brown);
+    font-size: 13px;
+    line-height: 2;
+    max-width: 400px;
+    margin: 20px auto 35px;
+}
+
+#thoughtForm {
+    max-width: 550px;
+    margin: auto;
+    text-align: left;
+}
+
+#thoughtForm label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 22px 0 10px;
+}
+
+#thoughtForm textarea,
+#thoughtForm select {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 15px;
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    border-radius: 2px;
+}
+
+#thoughtForm textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+#thoughtForm textarea:focus,
+#thoughtForm select:focus {
+    border-color: var(--sage);
+}
+
+.form-bottom {
+    text-align: right;
+    font-size: 10px;
+    color: var(--soft-brown);
+    margin-top: 8px;
+}
+
+#thoughtForm .primary-button {
+    margin-top: 25px;
+}
+
+#wallMessage {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--sage);
+    line-height: 1.7;
+}
+
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding: 35px 20px;
+}
+
+.footer p {
+    margin: 12px 0;
+    color: var(--soft-brown);
+    font-size: 12px;
+}
+
+.footer span {
+    font-size: 10px;
+    color: var(--terracotta);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .wall-hero {
+        padding: 75px 20px;
+    }
+
+    .wall-heading {
+        flex-direction: column;
+        align-items: start;
+        gap: 15px;
+    }
+
+    .wall-heading h2,
+    .share-section h2 {
+        font-size: 36px;
+    }
+
+    .wall-tools {
+        flex-direction: column;
+    }
+
+    .thought-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .thought-card {
+        padding: 25px;
+    }
+
+}
