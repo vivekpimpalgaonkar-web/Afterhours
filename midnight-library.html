@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Midnight Library | AFTERHOURS</title>
+
+    <link rel="stylesheet" href="midnight-library.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">AFTERHOURS<span>.</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="journal.html">Journal</a>
+            <a href="thought-wall.html">Thought Wall</a>
+            <a href="mood-corner.html">Mood Corner</a>
+            <a href="midnight-library.html" class="active">Library</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="library-hero">
+            <p class="eyebrow">A COLLECTION OF WORDS & FEELINGS</p>
+
+            <h1>The Midnight <em>Library.</em></h1>
+
+            <p>
+                For the words you needed to hear,
+                the thoughts you couldn't explain,
+                and the feelings you couldn't name.
+            </p>
+        </section>
+
+        <section class="library-controls">
+
+            <h2>Find something that speaks to you.</h2>
+
+            <div class="category-buttons" id="categoryButtons">
+                <button class="category-btn active" data-category="All">All</button>
+                <button class="category-btn" data-category="Love">Love</button>
+                <button class="category-btn" data-category="Life">Life</button>
+                <button class="category-btn" data-category="Healing">Healing</button>
+                <button class="category-btn" data-category="Growth">Growth</button>
+                <button class="category-btn" data-category="Loneliness">Loneliness</button>
+                <button class="category-btn" data-category="Hope">Hope</button>
+            </div>
+
+        </section>
+
+        <section class="quote-grid" id="quoteGrid">
+            <!-- Quotes will appear here using JavaScript -->
+        </section>
+
+        <section class="discovery-section">
+
+            <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+            <h2>Not sure what you need to hear?</h2>
+
+            <p>Let the library find a thought for you.</p>
+
+            <button id="randomQuoteButton">
+                Discover a random thought →
+            </button>
+
+            <div id="randomQuoteResult" class="random-quote-result" hidden>
+                <p id="randomQuoteText"></p>
+                <span id="randomQuoteCategory"></span>
+            </div>
+
+        </section>
+
+        <section class="favourites-section">
+
+            <div class="favourites-heading">
+                <div>
+                    <p class="eyebrow">YOUR LITTLE COLLECTION</p>
+                    <h2>Saved Favourites <span>♡</span></h2>
+                </div>
+            </div>
+
+            <p class="favourites-description">
+                The words you want to come back to.
+            </p>
+
+            <div class="quote-grid" id="favouritesGrid">
+                <!-- Saved quotes will appear here -->
+            </div>
+
+            <p id="emptyFavourites" class="empty-message">
+                Your favourite words will find a home here.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AFTERHOURS — a digital space for your thoughts.</p>
+    </footer>
+
+    <script src="midnight-library.js"></script>
+
+</body>
+</html>

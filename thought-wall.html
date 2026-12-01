@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Thought Wall — AFTERHOURS</title>
+
+    <link rel="stylesheet" href="thought-wall.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            afterhours.
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="journal.html">The Journal</a>
+
+            <a href="thought-wall.html" class="active">
+                Thought Wall
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <header class="wall-hero">
+
+        <p class="eyebrow">A COLLECTION OF UNHEARD VOICES</p>
+
+        <h1>
+            Words from<br>
+            <em>strangers,</em> feelings<br>
+            from somewhere close.
+        </h1>
+
+        <p class="hero-description">
+            Little pieces of other people's worlds.
+            Some might sound a lot like yours.
+        </p>
+
+        <a href="#share-thought" class="primary-button">
+            Leave a thought ♡
+        </a>
+
+    </header>
+
+
+    <!-- WALL SECTION -->
+
+    <main class="wall-container">
+
+        <section class="wall-heading">
+
+            <div>
+                <p class="eyebrow">THE COMMUNITY SPACE</p>
+
+                <h2>
+                    Little things<br>
+                    <em>left behind.</em>
+                </h2>
+            </div>
+
+            <p id="thoughtCount" class="thought-count">
+                0 thoughts
+            </p>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <section class="wall-tools">
+
+            <input
+                type="search"
+                id="searchThoughts"
+                placeholder="Find a thought..."
+                aria-label="Search thoughts"
+            >
+
+            <select id="moodFilter" aria-label="Filter by mood">
+
+                <option value="All">All feelings</option>
+
+                <option value="Happy">Happy</option>
+
+                <option value="Calm">Calm</option>
+
+                <option value="Sad">Sad</option>
+
+                <option value="Hopeful">Hopeful</option>
+
+                <option value="Grateful">Grateful</option>
+
+                <option value="Lonely">Lonely</option>
+
+                <option value="Angry">Angry</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- THOUGHT CARDS -->
+
+        <section id="thoughtGrid" class="thought-grid">
+
+        </section>
+
+
+        <!-- SHARE YOUR THOUGHT -->
+
+        <section id="share-thought" class="share-section">
+
+            <p class="eyebrow">YOUR WORDS BELONG HERE TOO</p>
+
+            <h2>
+                Leave something<br>
+                <em>behind.</em>
+            </h2>
+
+            <p class="share-description">
+                A thought, a feeling, a little reminder.
+                You don't need to tell us who you are.
+            </p>
+
+
+            <form id="thoughtForm">
+
+                <label for="thoughtText">
+                    What's on your mind?
+                </label>
+
+                <textarea
+                    id="thoughtText"
+                    maxlength="500"
+                    rows="5"
+                    placeholder="Write whatever your heart needs to say..."
+                    required
+                ></textarea>
+
+                <div class="form-bottom">
+
+                    <span id="wallCharacterCount">
+                        0 / 500
+                    </span>
+
+                </div>
+
+
+                <label for="thoughtMood">
+                    What feeling does it carry?
+                </label>
+
+                <select id="thoughtMood" required>
+
+                    <option value="">Choose a feeling</option>
+
+                    <option value="Happy">☀ Happy</option>
+
+                    <option value="Calm">🌿 Calm</option>
+
+                    <option value="Sad">☁ Sad</option>
+
+                    <option value="Hopeful">✧ Hopeful</option>
+
+                    <option value="Grateful">♡ Grateful</option>
+
+                    <option value="Lonely">🌙 Lonely</option>
+
+                    <option value="Angry">🔥 Angry</option>
+
+                </select>
+
+
+                <button type="submit" class="primary-button">
+                    Leave it here ♡
+                </button>
+
+                <p id="wallMessage" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            afterhours.
+        </a>
+
+        <p>
+            A little space for everything you feel.
+        </p>
+
+        <span>Made for the moments in between. ♡</span>
+
+    </footer>
+
+
+    <script src="thought-wall.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Corner | AFTERHOURS</title>
+    <link rel="stylesheet" href="mood-corner.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">AFTERHOURS<span>.</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="journal.html">Journal</a>
+            <a href="thought-wall.html">Thought Wall</a>
+            <a href="mood-corner.html" class="active">Mood Corner</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="mood-hero">
+            <p class="eyebrow">A LITTLE SPACE FOR YOU</p>
+            <h1>How are you <em>feeling</em> today?</h1>
+            <p>Whatever you're feeling, there's room for it here.</p>
+        </section>
+
+        <section class="mood-section">
+            <h2>Choose your mood</h2>
+            <p class="section-description">Take a moment. Check in with yourself.</p>
+
+            <div class="mood-options" id="moodOptions">
+                <button class="mood-card" data-mood="Happy">
+                    <span>☀️</span>
+                    <strong>Happy</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Calm">
+                    <span>🍃</span>
+                    <strong>Calm</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Sad">
+                    <span>🌧️</span>
+                    <strong>Sad</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Angry">
+                    <span>🔥</span>
+                    <strong>Angry</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Anxious">
+                    <span>🌫️</span>
+                    <strong>Anxious</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Hopeful">
+                    <span>🌷</span>
+                    <strong>Hopeful</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Lonely">
+                    <span>🌙</span>
+                    <strong>Lonely</strong>
+                </button>
+
+                <button class="mood-card" data-mood="Grateful">
+                    <span>🤎</span>
+                    <strong>Grateful</strong>
+                </button>
+            </div>
+        </section>
+
+        <section class="reflection-section" id="reflectionSection" hidden>
+            <p class="eyebrow">A MOMENT JUST FOR YOU</p>
+            <h2 id="selectedMoodTitle">Your mood</h2>
+
+            <div class="quote-card">
+                <p class="quote-label">A THOUGHT TO KEEP</p>
+                <blockquote id="moodQuote"></blockquote>
+                <p id="moodMessage"></p>
+            </div>
+
+            <div class="prompt-card">
+                <p class="quote-label">A LITTLE JOURNAL PROMPT</p>
+                <h3 id="moodPrompt"></h3>
+                <a href="journal.html" class="journal-link">Write in your journal →</a>
+            </div>
+
+            <button id="changeMood" class="change-mood-button">
+                Choose another mood
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>AFTERHOURS — a digital space for your thoughts.</p>
+    </footer>
+
+    <script src="mood-corner.js"></script>
+</body>
+</html>

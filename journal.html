@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Journal | AFTERHOURS</title>
+
+    <meta name="description"
+        content="A quiet place to write, reflect and keep your thoughts.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="journal.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">afterhours<span>.</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#explore">Explore</a>
+            <a href="journal.html" class="active">The Journal</a>
+        </nav>
+
+        <a href="index.html" class="back-link">Back to home ↗</a>
+    </header>
+
+
+    <main class="journal-container">
+
+        <section class="journal-heading">
+
+            <p class="eyebrow">YOUR PERSONAL SPACE</p>
+
+            <h1>
+                Dear <em>you,</em>
+            </h1>
+
+            <p>
+                A place to leave your thoughts,
+                untangle your feelings and be yourself.
+            </p>
+
+        </section>
+
+
+        <section class="writing-area">
+
+            <div class="section-label">
+                <span>01 / A MOMENT WITH YOURSELF</span>
+                <span>YOUR JOURNAL</span>
+            </div>
+
+            <form id="journalForm">
+
+                <label for="entryTitle">Give this moment a title</label>
+
+                <input
+                    type="text"
+                    id="entryTitle"
+                    placeholder="A thought worth keeping..."
+                    maxlength="80"
+                    required
+                >
+
+                <label>How are you feeling today?</label>
+
+                <div class="mood-options">
+
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Happy" required>
+                        <span>☀️ Happy</span>
+                    </label>
+
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Calm">
+                        <span>🌿 Calm</span>
+                    </label>
+
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Grateful">
+                        <span>♡ Grateful</span>
+                    </label>
+
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Sad">
+                        <span>☁️ Sad</span>
+                    </label>
+
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Confused">
+                        <span>🌙 Confused</span>
+                    </label>
+
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Hopeful">
+                        <span>✧ Hopeful</span>
+                    </label>
+
+                </div>
+
+
+                <label for="entryContent">
+                    Let your thoughts find their words
+                </label>
+
+                <textarea
+                    id="entryContent"
+                    placeholder="Start wherever you are. It doesn't have to be perfect..."
+                    rows="8"
+                    maxlength="5000"
+                    required
+                ></textarea>
+
+                <div class="form-bottom">
+
+                    <span id="characterCount">0 / 5000</span>
+
+                    <button type="submit" class="save-button">
+                        Save this thought ♡
+                    </button>
+
+                </div>
+
+                <p id="saveMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <section class="entries-section">
+            
+<dialog id="editDialog" class="edit-dialog">
+
+    <div class="edit-header">
+        <p class="eyebrow">A MOMENT WORTH REVISITING</p>
+        <h2>Edit your <em>thought.</em></h2>
+    </div>
+
+    <form id="editForm">
+
+        <input type="hidden" id="editEntryId">
+
+        <label for="editTitle">Entry title</label>
+
+        <input
+            type="text"
+            id="editTitle"
+            maxlength="80"
+            required
+        >
+
+        <label for="editMood">Your mood</label>
+
+        <select id="editMood" required>
+            <option value="Happy">☀️ Happy</option>
+            <option value="Calm">🌿 Calm</option>
+            <option value="Grateful">♡ Grateful</option>
+            <option value="Sad">☁️ Sad</option>
+            <option value="Confused">🌙 Confused</option>
+            <option value="Hopeful">✧ Hopeful</option>
+        </select>
+
+        <label for="editContent">Your thoughts</label>
+
+        <textarea
+            id="editContent"
+            rows="7"
+            maxlength="5000"
+            required
+        ></textarea>
+
+        <div class="edit-actions">
+
+            <button type="button" id="cancelEdit">
+                Cancel
+            </button>
+
+            <button type="submit" class="save-button">
+                Save changes ♡
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+            <div class="entries-heading">
+
+                <div>
+                    <p class="eyebrow">WORDS WORTH KEEPING</p>
+                    <h2>Your little <em>collection.</em></h2>
+                </div>
+
+                <span id="entryCount">0 entries</span>
+
+            </div>
+            
+<div class="journal-tools">
+
+    <input
+        type="search"
+        id="searchEntries"
+        placeholder="Search your thoughts..."
+        aria-label="Search journal entries"
+    >
+
+    <select id="filterMood" aria-label="Filter entries by mood">
+        <option value="All">All moods</option>
+        <option value="Happy">Happy</option>
+        <option value="Calm">Calm</option>
+        <option value="Grateful">Grateful</option>
+        <option value="Sad">Sad</option>
+        <option value="Confused">Confused</option>
+        <option value="Hopeful">Hopeful</option>
+    </select>
+
+    <button type="button" id="clearFilters">
+        Clear filters
+    </button>
+
+</div>
+
+            <div id="entriesList" class="entries-list">
+
+                <div class="empty-state">
+                    <span>✧</span>
+                    <h3>Your pages are waiting.</h3>
+                    <p>
+                        Every beautiful collection begins
+                        with a single thought.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="privacy-note">
+
+            <span>♡ A LITTLE PRIVACY NOTE</span>
+
+            <p>
+                Your journal entries are saved in this browser
+                on this device. They are not uploaded or shared.
+                Keep in mind that clearing browser data may
+                erase your collection.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            afterhours<span>.</span>
+        </a>
+
+        <p>Made for the thoughts we carry quietly.</p>
+
+    </footer>
+
+
+    <script src="journal.js"></script>
+
+</body>
+</html>
