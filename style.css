@@ -124,7 +124,7 @@ button {
             rgba(246, 241, 233, 0.55) 68%,
             rgba(246, 241, 233, 0.20) 100%
         ),
-        url("images/homepage-hero.jpg");
+        url("homepage-hero.jpg");
 
     background-size: cover;
     background-position: center;
@@ -286,7 +286,7 @@ button {
             rgba(246, 241, 233, 0.55) 38%,
             rgba(246, 241, 233, 0.96) 100%
         ),
-        url("images/journal-card.jpg");
+        url("journal-card.jpg");
 
     background-size: cover;
     background-position: center;
@@ -312,7 +312,7 @@ button {
             rgba(246, 241, 233, 0.45) 38%,
             rgba(246, 241, 233, 0.96) 100%
         ),
-        url("images/thought-wall-card.jpg");
+        url("thought-wall-card.jpg");
 
     background-size: cover;
     background-position: center;
@@ -327,7 +327,7 @@ button {
             rgba(246, 241, 233, 0.45) 38%,
             rgba(246, 241, 233, 0.96) 100%
         ),
-        url("images/mood-corner-card.jpg");
+        url("mood-corner-card.jpg");
 
     background-size: cover;
     background-position: center;
@@ -342,7 +342,7 @@ button {
             rgba(246, 241, 233, 0.48) 45%,
             rgba(246, 241, 233, 0.88) 100%
         ),
-        url("images/midnight-library-card.jpg");
+        url("midnight-library-card.jpg");
 
     background-size: cover;
     background-position: center;
@@ -516,7 +516,7 @@ button {
                 rgba(246, 241, 233, 0.84) 55%,
                 rgba(246, 241, 233, 0.55) 100%
             ),
-            url("images/homepage-hero.jpg");
+            url("homepage-hero.jpg");
 
         background-position: 60% center;
     }
